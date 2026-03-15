@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>دردشة الأبطال</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        #chatBox { width: 300px; height: 400px; background: white; border: 2px solid #ddd; border-radius: 10px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; }
+        .controls { display: flex; gap: 5px; }
+        input { width: 180px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .btn-send { padding: 10px; background-color: #25d366; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .message { background: #e1ffc7; padding: 8px; margin: 5px 0; border-radius: 5px; border-bottom: 1px solid #99f3a6; width: fit-content; max-width: 80%; }
+    </style>
+</head>
+<body>
+
+    <h2>💬 غرفة دردشة الأبطال</h2>
+
+    <div id="chatBox"></div>
+
+    <div class="controls">
+        <input type="text" id="userMessage" placeholder="اكتب رسالة..." onkeypress="if(event.key==='Enter') sendIt()">
+        <button class="btn-send" onclick="sendIt()">إرسال</button>
+        <button class="btn-clear" onclick="clearChat()">مسح</button>
+    </div>
+
+    <script>
+        function sendIt() {
+            let box = document.getElementById("userMessage");
+            let chat = document.getElementById("chatBox");
+            if (box.value.trim() !== "") {
+                let newMsg = document.createElement("div");
+                newMsg.className = "message";
+                newMsg.innerText = "أنا: " + box.value;
+                chat.appendChild(newMsg);
+                box.value = "";
+                chat.scrollTop = chat.scrollHeight;
+            }
+        }
+function clearChat() {
+    let chat = document.getElementById("chatBox");
+    // التأكد من وجود رسائل في الصندوق قبل الحذف
+    if (chat.lastElementChild) {
+        chat.removeChild(chat.lastElementChild);
+    }
+}
+function sendIt() {
+    let box = document.getElementById("userMessage");
+    let chat = document.getElementById("chatBox");
+
+    // التأكد من أن المربع ليس فارغاً (تجنب إرسال رسائل بيضاء)
+    if (box.value.trim() !== "") {
+        
+        // إنشاء عنصر "div" جديد ليكون هو بالونة الرسالة
+        let newMsg = document.createElement("div");
+        
+        // إعطاء الرسالة التنسيق (الملابس) من الـ CSS
+        newMsg.className = "message";
+        
+        // وضع النص داخل البالونة
+        newMsg.innerText = "أنا: " + box.value;
+
+        // وضع البالونة داخل صندوق الدردشة الكبير
+        chat.appendChild(newMsg);
+
+        // مسح مربع الكتابة ليكون جاهزاً للرسالة التالية
+        box.value = "";
+
+        // جعل الصندوق ينزل للأسفل آلياً لرؤية آخر رسالة وصلت
+        chat.scrollTop = chat.scrollHeight;
+    }
+}
+
+// 2. دالة إضافية لمسح المحادثة بالكامل
+function clearChat() {
+    document.getElementById("chatBox").innerHTML = "";
+}
+
+// 3. مراقب لوحة المفاتيح: للإرسال عند الضغط على Enter
+document.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        sendIt();
+    }
+});
+    </script>
+</body>
+</html>
